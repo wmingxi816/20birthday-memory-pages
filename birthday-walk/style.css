@@ -122,7 +122,7 @@ ul.routes{padding:0;list-style:none;margin:22px 0}
 #message{position:fixed;z-index:38;left:50%;bottom:calc(var(--bottom) + 118px);transform:translateX(-50%);color:white;background:#273930ed;border-radius:6px;padding:8px 15px;font-size:13px;white-space:nowrap;max-width:92vw;white-space:normal}
 #lightbox{border:none;position:fixed;inset:0;background:#101418f7;color:#fffdf6;margin:0;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden;padding:0}
 #lightbox::backdrop{background:#15191a}
-#lightbox .close{top:var(--top);right:22px;color:var(--ink)}
+#lightbox .close{touch-action:none;top:var(--top);right:22px;color:var(--ink)}
 #media{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:100%;gap:17px}
 #media .image-window{display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);width:100%;height:calc(100% - 142px);min-height:0;overflow:hidden;touch-action:none;cursor:zoom-in}
 #media .image-window.magnified{cursor:zoom-out}
@@ -293,15 +293,15 @@ body.night #callout #calloutOpen{background:#f3b562;color:#1b1f33}
 @keyframes popIn{from{opacity:0;transform:translate(-50%,-92%) scale(.95)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
 #guide{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:#16222066;backdrop-filter:blur(5px);animation:fadeIn .22s ease-out}
 #guide[hidden]{display:none!important}
-.guide-card{width:min(316px,calc(100vw - 36px));padding:22px 22px 20px;background:#fffaf0f8;color:var(--ink);border:1px solid #8a6b4f30;border-radius:22px;box-shadow:0 18px 48px #121c2638;text-align:left}
-.guide-kicker{font:700 12px/1.2 var(--mono),'Microsoft YaHei',sans-serif;color:var(--red);letter-spacing:.12em;text-align:center;margin-bottom:14px}
-.guide-card ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
-.guide-card li{display:flex;align-items:center;gap:12px}
-.guide-card li svg{width:34px;height:34px;padding:7px;border-radius:11px;background:#efe7d5;color:var(--ink);flex:none}
-.guide-card li div{display:grid;gap:1px}
-.guide-card li b{font-size:14px;line-height:1.25;font-weight:750;color:var(--ink)}
-.guide-card li span{font-size:12px;line-height:1.35;color:var(--muted)}
-#guideStart{width:100%;min-height:44px;font-size:14.5px;border-radius:22px;justify-content:center}
+.guide-card{width:min(370px,100%);max-height:100%;overflow:auto;box-sizing:border-box;padding:24px clamp(14px,5vw,24px) 18px;background:#fffaf0;color:var(--ink);border-radius:24px;box-shadow:0 18px 48px #121c2638;text-align:center}
+.guide-card h1{margin:0 0 16px;font:800 clamp(22px,6.8vw,28px)/1.4 "Microsoft YaHei",sans-serif}
+.guide-card h1 span{color:var(--red);margin-left:.12em}
+.guide-card ul{list-style:none;margin:0 0 18px;padding:0;border-block:1px solid #8a6b4f30}
+.guide-card li{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,16px);padding:10px 0;font-size:clamp(16px,4.8vw,20px)}
+.guide-card li svg{width:clamp(44px,14vw,56px);height:auto}
+#guideStart{width:100%;min-height:48px;font-size:18px;border-radius:24px;justify-content:center}
+.guide-card p{margin:12px 0 0;color:#795439;font-size:15px;letter-spacing:.12em}
+@media(max-height:440px){#guide{padding:6px}.guide-card{padding-block:10px}.guide-card h1,.guide-card ul{margin-bottom:6px}.guide-card li{padding:3px 0;font-size:16px}.guide-card li svg{width:38px}.guide-card p{margin-top:6px}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .zone-pin{padding:7px 13px!important;font-size:13px!important;border-radius:16px!important;background:#fffaf0f2!important}
 body.night .zone-pin{background:#1a2540ec!important}
