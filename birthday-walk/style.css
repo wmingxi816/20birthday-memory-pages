@@ -468,3 +468,11 @@ body.walking #tags .pin,body.walking #callout-text{touch-action:none}
 @media(max-height:510px),(max-width:360px){
   body.walking #tags .zone-pin{min-height:23px!important;padding:4px 6px!important;font-size:11px!important}
 }
+
+#mapProgress{position:fixed;bottom:calc(30px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(70vw,460px);height:3px;border-radius:4px;background:#ffffffac;box-shadow:0 1px 4px #142e2840;overflow:hidden;pointer-events:none;z-index:10;opacity:0;transition:opacity .24s .14s}
+#mapProgress.loading{opacity:1;transition-delay:0s}
+#mapProgress i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform .18s ease-out}
+
+#cakeClose{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:white;visibility:hidden;touch-action:manipulation}
+#cakeLight.ready #cakeClose{visibility:visible;pointer-events:auto}
+#cakeClose svg{width:26px;height:26px;border-radius:50%;background:#101915aa;box-shadow:0 0 0 1px #ffffff66}
